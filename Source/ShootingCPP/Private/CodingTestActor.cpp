@@ -16,9 +16,9 @@ void ACodingTestActor::BeginPlay()
 {
 	Super::BeginPlay();
 	UE_LOG(LogTemp, Warning, TEXT("Hello World!"));
-	UE_LOG(LogTemp, Warning, TEXT("%d"), myInt);
 	UE_LOG(LogTemp, Warning, TEXT("%d"), myNum);
-	UE_LOG(LogTemp, Warning, TEXT("Add 결과 : %d"), Add(myInt, myNum));
+	UE_LOG(LogTemp, Warning, TEXT("%d"), myNum2);
+	UE_LOG(LogTemp, Warning, TEXT("Add 결과 : %d"), AddCustom(myNum, myNum2));
 	
 	
 	UE_LOG(LogTemp, Warning, TEXT("%f"), myFloat);
@@ -33,7 +33,7 @@ void ACodingTestActor::Tick(float DeltaTime)
 
 }
 
-int32 ACodingTestActor::Add(int32 a, int32 b)
+int32 ACodingTestActor::AddCustom(int32 a, int32 b)
 {
 	int32 result = a + b;
 	return result;
