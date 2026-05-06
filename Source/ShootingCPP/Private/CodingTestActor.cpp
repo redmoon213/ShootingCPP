@@ -24,6 +24,27 @@ void ACodingTestActor::BeginPlay()
 	UE_LOG(LogTemp, Warning, TEXT("%f"), myFloat);
 	UE_LOG(LogTemp, Warning, TEXT("%s"), *name);
 	UE_LOG(LogTemp, Warning, TEXT("%d"), isReady);
+	
+	if (myNum<30)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("(myNum<30 ): %d"), myNum);
+	}
+
+	else if (myNum==30)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("(myNum == 30) : %d"), myNum);
+	}
+	
+	else if (myNum>30)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("(myNum > 30) : %d"), myNum);
+	}
+
+	
+	for (int32 i = 1; i<=5; i++)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("반복문인덱스 : %d"), i);
+	}
 }
 
 // Called every frame
