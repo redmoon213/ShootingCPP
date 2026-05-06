@@ -18,7 +18,7 @@ void ACodingTestActor::BeginPlay()
 	UE_LOG(LogTemp, Warning, TEXT("Hello World!"));
 	UE_LOG(LogTemp, Warning, TEXT("%d"), myInt);
 	UE_LOG(LogTemp, Warning, TEXT("%f"), myFloat);
-	//UE_LOG(LogTemp, Warning, TEXT("%s"), name);
+	UE_LOG(LogTemp, Warning, TEXT("%s"), *name);
 	UE_LOG(LogTemp, Warning, TEXT("%d"), isReady);
 
 
