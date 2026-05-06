@@ -45,13 +45,17 @@ public:
 	UPROPERTY(EditAnywhere)
 	class UInputAction* iaVertical;
 	
+	UPROPERTY(EditAnywhere)
+	float moveSpeed = 500.f;
+	
+	
 private:
 	//사용자 키 입력값을 담을 변수
 	float h;
 	float v;
 	
 	//입력 이벤트 발동 시 실행 될 함수
-	void OnInputHorizontal(const struct FInputActionValue value);
-	void OnInputVertical(const struct FInputActionValue value);
+	void OnInputHorizontal(const struct FInputActionValue& value);
+	void OnInputVertical(const struct FInputActionValue& value);
 	
 };
