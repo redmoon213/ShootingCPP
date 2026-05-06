@@ -19,6 +19,9 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	
+private:
+	
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -26,6 +29,7 @@ public:
 	//기본 자료형 변수들 선언
 	
 	//아래 4종류가 많이 쓰임
+	
 	UPROPERTY(EditAnywhere) // 블루프린트 설정창 OK, 레벨에 배치된 액터(인스턴스) OK
 	int32 myNum = 30;
 	
