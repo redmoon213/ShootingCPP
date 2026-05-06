@@ -63,12 +63,12 @@ void APlayerPawn::Tick(float DeltaTime)
 	
 }
 //사용자가 키를 누를때 실행되며 h, v 변수를 재할당하는 함수
-void APlayerPawn::OnInputHorizontal(const struct FInputActionValue value)
+void APlayerPawn::OnInputHorizontal(const struct FInputActionValue& value)
 {
 	h = value.Get<float>();
 }
 
-void APlayerPawn::OnInputVertical(const struct FInputActionValue value)
+void APlayerPawn::OnInputVertical(const struct FInputActionValue& value)
 {
 	v = value.Get<float>();
 }
