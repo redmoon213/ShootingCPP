@@ -32,10 +32,10 @@ public:
 	UPROPERTY(VisibleAnywhere)  // 코드에서만 수정할 수 있고, 에디터에서는 값은 볼 수 있지만 수정 불가 
 	float myFloat = 3.14f;
 	
-	UPROPERTY(BlueprintReadWrite)	// 블루프린트 이벤트그래프에서 읽기쓰기 모두 가능
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)	// 블루프린트 이벤트그래프에서 읽기쓰기 모두 가능
 	int32 myNum = 10;
 	
-	UPROPERTY(BlueprintReadOnly) // 블루프린트 이벤트그래프에서 읽기만 가능 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly) // 블루프린트 이벤트그래프에서 읽기만 가능 
 	int32 myNumber = 20;
 	
 	
@@ -49,5 +49,7 @@ public:
 	
 	
 	//함수 선언
+	int32 Add(int32 a, int32 b);
+	
 	
 };
