@@ -22,4 +22,18 @@ protected:
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+	
+	//생성할 적 블루프린트 
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<class AEnemyActor> enemy;
+	
+	// 생성 간격(초)
+	UPROPERTY(EditAnywhere)
+	float delayTime = 2.0f;
+	
+private:
+	//현재 누적된 시간을 측정할 변수
+	float currentTime = 0.0f;
+	
+	
 };

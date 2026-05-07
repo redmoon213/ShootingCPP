@@ -3,6 +3,8 @@
 
 #include "EnemyFactory.h"
 
+#include "EnemyActor.h"
+
 
 // Sets default values
 AEnemyFactory::AEnemyFactory()
@@ -22,5 +24,18 @@ void AEnemyFactory::BeginPlay()
 void AEnemyFactory::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	
+	// 현재 프레임 시간을 누적
+	currentTime += DeltaTime;
+
+	// 누적시간이 설정한 생성간격보다 커지면 EnemyActor를 생성
+	if (currentTime >= delayTime)
+	{
+		currentTime = 0.0f; // 누적 시간 초기화
+		AEnemyActor* spawnEnemy = GetWorld()->SpawnActor<AEnemyActor>(enemy, 
+			GetActorLocation(), 
+			GetActorRotation());
+		
+	}
 }
 
