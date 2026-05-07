@@ -3,12 +3,29 @@
 
 #include "Bullet.h"
 
+#include "Components/BoxComponent.h"
+
 
 // Sets default values
 ABullet::ABullet()
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
+	
+	// 박스 콜리전 컴포넌트 생성
+	boxComp = CreateDefaultSubobject<UBoxComponent>(TEXT("My Box Component"));
+	SetRootComponent(boxComp);
+	// 콜라이더 크기를 50x50x50으로 설정
+	FVector boxSize = FVector(50.0f,50.0f,50.0f);
+	boxComp->SetBoxExtent(boxSize);
+	// 스케일 조절 - 박스 크기를 총알 형태에 가깝도록 설정 (SetWorldScale3D) 
+	boxComp->SetWorldScale3D(FVector(0.75f, 0.25f, 1.0f));
+	
+	// 스태틱 메시 컴포넌트 생성
+	meshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("My Mesh Component"));
+	meshComp->SetupAttachment(boxComp); // 스태틱 메시 컴포넌트를 박스의 자식 컴포넌트로 설정
+	
+	
 }
 
 // Called when the game starts or when spawned
