@@ -41,7 +41,7 @@ void ABullet::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	
 	// 총알이 이동될 위치를 계산하여 저장
-	// GetActorForwardVector() : 전방 이동을 위한 방향을 구해서 가져옴
+	// GetActorForwardVector() : 액터가 바라보고있는 전방 방향을 반환함, 전방 이동을 위한 방향을 구해서 가져옴
 	FVector newLocation = GetActorLocation() + GetActorForwardVector() * moveSpeed * DeltaTime;
 	// 계산된 위치 좌표를 액터의 새 좌표로 틱당 넣어주기
 	SetActorLocation(newLocation);
