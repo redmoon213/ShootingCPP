@@ -31,5 +31,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	class UStaticMeshComponent* meshComp;
 	
-	
+	// 총알 이동속도 변수 선언
+	UPROPERTY(EditAnywhere)
+	float moveSpeed = 800.0f;
 };
