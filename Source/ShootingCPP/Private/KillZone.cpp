@@ -3,12 +3,29 @@
 
 #include "KillZone.h"
 
+#include "Components/BoxComponent.h"
+
 
 // Sets default values
 AKillZone::AKillZone()
 {
-	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	// Tick()이 필요 없는 액터에는 false로 설정해두기
+	PrimaryActorTick.bCanEverTick = false;
+	
+	boxComp = CreateDefaultSubobject<UBoxComponent>(TEXT("My Box Component"));
+	SetRootComponent(boxComp);
+	
+	//박스 사이즈 결정
+	FVector boxSize = FVector(50.0f, 2000.0f, 50.0f);
+	boxComp->SetBoxExtent(boxSize);
+	
+	//박스 모빌리티를 고정으로 설정
+	boxComp->SetMobility(EComponentMobility::Static);
+	
+	//콜리전 프리셋을 가져와서 설정
+	boxComp->SetCollisionProfileName(TEXT("KillZone"));
+	
+	
 }
 
 // Called when the game starts or when spawned
@@ -16,11 +33,13 @@ void AKillZone::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	boxComp->OnComponentBeginOverlap.AddDynamic(this, &AKillZone::OnKillZoneOverlap);
+	
 }
 
-// Called every frame
-void AKillZone::Tick(float DeltaTime)
+
+void AKillZone::OnKillZoneOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* otherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	Super::Tick(DeltaTime);
+	OtherActor->Destroy();
 }
-

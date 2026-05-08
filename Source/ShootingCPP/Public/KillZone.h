@@ -20,7 +20,13 @@ protected:
 	virtual void BeginPlay() override;
 
 public:
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 	
+	
+	// 박스 콜리전 컴포넌트 선언
+	UPROPERTY(EditAnywhere)
+	class UBoxComponent* boxComp;
+	
+	UFUNCTION()
+	void OnKillZoneOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* otherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);	
 };
