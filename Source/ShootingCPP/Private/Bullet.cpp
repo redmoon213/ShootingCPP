@@ -4,6 +4,7 @@
 #include "Bullet.h"
 
 #include "EnemyActor.h"
+#include "NiagaraFunctionLibrary.h"
 #include "Components/BoxComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -51,7 +52,11 @@ void ABullet::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* 
 		//충돌 위치에 폭발 파티클 이펙트 스폰
 		
 		//구버전 Kismet을 이용할 때 
-		UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), explosionFX, GetActorTransform());
+		//UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), explosionFX, GetActorTransform());
+		
+		//나이아가라 이펙트를 스폰
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), explosionFX, GetActorLocation());
+		
 		
 		//적 파괴
 		OtherActor->Destroy();

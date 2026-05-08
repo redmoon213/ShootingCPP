@@ -35,10 +35,13 @@ public:
 	UPROPERTY(EditAnywhere)
 	float moveSpeed = 800.0f;
 	
-	//폭발 파티클 이펙트 변수 선언
-	UPROPERTY(EditAnywhere)
-	class UParticleSystem* explosionFX;
+	//폭발 파티클 이펙트 변수 선언 구버전 키스멧 이용할 때 
+	//UPROPERTY(EditAnywhere)
+	//class UParticleSystem* explosionFX;
 	
+	//폭발 나이아가라 시스템 이펙트
+	UPROPERTY(EditAnywhere)
+	class UNiagaraSystem* explosionFX;
 	
 	// 충돌이벤트 함수 정의 (OnComponentBeginOverlap 델리게이트에 등록할 함수)
 	UFUNCTION()
