@@ -15,12 +15,23 @@ class SHOOTINGCPP_API UMenuWidget : public UUserWidget
 	GENERATED_BODY()
 	
 public:
+	
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	class UButton* buttonRestart;
 	
 	UPROPERTY(EditAnywhere, meta = (BindWidget))
 	class UButton* buttonQuit;
 	
+protected:
+	//위젯 초기화 함수
+	virtual void NativeConstruct() override;	
 	
+private:
+	//재시작과 종료 함수
+	UFUNCTION()
+	void Restart();
+	
+	UFUNCTION()
+	void Quit();
 	
 };

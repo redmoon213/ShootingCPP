@@ -5,6 +5,7 @@
 
 #include "EngineUtils.h"
 #include "PlayerPawn.h"
+#include "ShootingGameModeBase.h"
 #include "Components/BoxComponent.h"
 
 
@@ -80,7 +81,15 @@ void AEnemyActor::OnEnemyOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 	// 충돌한 플레이어 제거
 	if (player != nullptr)
 	{
-		player->Destroy();	
+		player->Destroy();
+		
+		// 게임 오버 메뉴 출력 (ShowMenu() 함수 호출)
+		AShootingGameModeBase* currentGameModeBase = Cast<AShootingGameModeBase>(GetWorld()->GetAuthGameMode());
+		if (currentGameModeBase != nullptr)
+		{
+			currentGameModeBase->ShowMenu();
+		}
+	
 	}
 	// 적 자신도 제거 
 	Destroy();
