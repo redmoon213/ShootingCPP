@@ -68,6 +68,7 @@ void ABullet::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* 
 		if (currentGameModeBase != nullptr)
 		{
 			currentGameModeBase->AddScore(1);
+			
 		}
 	}
 	//총알 자신도 파괴
