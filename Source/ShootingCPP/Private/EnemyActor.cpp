@@ -64,8 +64,29 @@ void AEnemyActor::BeginPlay()
 		dir = GetActorForwardVector();
 	}
 	
-
+	// OnComponentBeginOverlap 델리게이트에 OnEnemyOverlap() 함수를 등록
+	// "Overlap" 상황이 발생하면 등록된 함수를 호출하라고 엔진에 등록하는 과정
+	boxComp->OnComponentBeginOverlap.AddDynamic(this, &AEnemyActor::OnEnemyOverlap);
+	
 }
+
+
+
+void AEnemyActor::OnEnemyOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* otherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	// 충돌한 상대 액터를 APlayerPawn 클래스로 변환
+	APlayerPawn* player = Cast<APlayerPawn>(OtherActor);
+	// 충돌한 플레이어 제거
+	if (player != nullptr)
+	{
+		player->Destroy();	
+	}
+	// 적 자신도 제거 
+	Destroy();
+}
+
+
 
 // Called every frame
 void AEnemyActor::Tick(float DeltaTime)

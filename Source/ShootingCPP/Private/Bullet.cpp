@@ -3,6 +3,7 @@
 
 #include "Bullet.h"
 
+#include "EnemyActor.h"
 #include "Components/BoxComponent.h"
 
 
@@ -34,7 +35,25 @@ void ABullet::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	// OnComponentBeginOverlap 델리게이트에 OnBulletOverlap() 함수를 등록
+	// "Overlap" 상황이 발생하면 등록된 함수를 호출하라고 엔진에 등록하는 과정
+	boxComp->OnComponentBeginOverlap.AddDynamic(this, &ABullet::OnBulletOverlap);
 }
+
+void ABullet::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* otherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	//충돌한 상대 액터(AActor)를 AEnemyActor 클래스로 변환
+	AEnemyActor* enemy = Cast<AEnemyActor>(OtherActor);
+	if (enemy != nullptr)
+	{
+		//적 파괴
+		OtherActor->Destroy();
+	}
+	//총알 자신도 파괴
+	Destroy();
+}
+
 
 // Called every frame
 void ABullet::Tick(float DeltaTime)

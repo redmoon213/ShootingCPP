@@ -39,6 +39,10 @@ public:
 	UPROPERTY(EditAnywhere)
 	int32 traceRate = 50;
 	
+	UFUNCTION()
+	void OnEnemyOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* otherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);	
+	
 private:
 	FVector dir;
 };
