@@ -25,7 +25,8 @@ ABullet::ABullet()
 	meshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("My Mesh Component"));
 	meshComp->SetupAttachment(boxComp); // 스태틱 메시 컴포넌트를 박스의 자식 컴포넌트로 설정
 	
-	
+	//충돌 채널에 이름표 설정
+	boxComp->SetCollisionProfileName(TEXT("Bullet"));
 }
 
 // Called when the game starts or when spawned

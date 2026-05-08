@@ -28,6 +28,9 @@ AEnemyActor::AEnemyActor()
 	FVector boxSize = FVector(50.f, 50.f, 50.f);
 	boxComp->SetBoxExtent(boxSize);
 	
+	// 충돌 채널에 이름표 붙여줌 
+	boxComp->SetCollisionProfileName(TEXT("Enemy"));
+	
 }
 
 // Called when the game starts or when spawned

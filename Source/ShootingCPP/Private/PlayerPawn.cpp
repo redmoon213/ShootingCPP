@@ -35,6 +35,15 @@ APlayerPawn::APlayerPawn()
 	firePosition = CreateDefaultSubobject<UArrowComponent>(TEXT("Fire Position Component"));
 	firePosition->SetupAttachment(boxComp);
 	
+	// 충돌 채널 설정 (C++에서 직접 하는 경우)
+	// 채널/응답 조합이 복잡해질 가능성이 높아서 코드 가독성이 떨어져서 보통 언리얼에디터에서 프리셋으로 관리하는것이 용이함(관례적) 
+	//boxComp->SetCollisionObjectType(ECollisionChannel::ECC_GameTraceChannel1); // Player 채널
+	//boxComp->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	//boxComp->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
+	//Enemy 채널에 ignore로 설정
+	//boxComp->SetCollisionResponseToChannel(ECollisionChannel::ECC_GameTraceChannel2, ECollisionResponse::ECR_Ignore);
+	
+	boxComp->SetCollisionProfileName(TEXT("Player"));  //이정도만 하면 됨 
 }
 
 // Called when the game starts or when spawned
