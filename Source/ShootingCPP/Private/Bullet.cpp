@@ -5,6 +5,7 @@
 
 #include "EnemyActor.h"
 #include "NiagaraFunctionLibrary.h"
+#include "ShootingGameModeBase.h"
 #include "Components/BoxComponent.h"
 //#include "Kismet/GameplayStatics.h"
 
@@ -60,6 +61,14 @@ void ABullet::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* 
 		
 		//적 파괴
 		OtherActor->Destroy();
+		
+		//현재 게임모드 베이스 가져오기
+		AGameModeBase* currentGameMode = GetWorld()->GetAuthGameMode();
+		AShootingGameModeBase* currentGameModeBase = Cast<AShootingGameModeBase>(currentGameMode);
+		if (currentGameModeBase != nullptr)
+		{
+			currentGameModeBase->AddScore(1);
+		}
 	}
 	//총알 자신도 파괴
 	Destroy();
