@@ -6,7 +6,7 @@
 #include "EnemyActor.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/BoxComponent.h"
-#include "Kismet/GameplayStatics.h"
+//#include "Kismet/GameplayStatics.h"
 
 
 // Sets default values
