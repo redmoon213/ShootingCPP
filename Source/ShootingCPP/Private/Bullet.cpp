@@ -5,6 +5,7 @@
 
 #include "EnemyActor.h"
 #include "Components/BoxComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 
 // Sets default values
@@ -47,6 +48,11 @@ void ABullet::OnBulletOverlap(UPrimitiveComponent* OverlappedComponent, AActor* 
 	AEnemyActor* enemy = Cast<AEnemyActor>(OtherActor);
 	if (enemy != nullptr)
 	{
+		//충돌 위치에 폭발 파티클 이펙트 스폰
+		
+		//구버전 Kismet을 이용할 때 
+		UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), explosionFX, GetActorTransform());
+		
 		//적 파괴
 		OtherActor->Destroy();
 	}
